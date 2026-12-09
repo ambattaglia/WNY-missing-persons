@@ -72,4 +72,32 @@ export const WNY_COUNTIES = [
 // },
 // ============================================================================
 
-export const casesData: CaseRecord[] = [];
+export const casesData: CaseRecord[] = [
+  {
+    id: 'wny-mp-judith-threlkeld',
+    type: 'Missing Person',
+    status: 'Cold Case',
+    name: 'Judith Threlkeld',
+    ageAtIncident: '22',
+    incidentDate: 'March 8, 1976',
+    county: 'Chautauqua County',
+    city: 'Silver Creek, NY',
+    photoUrl: '/judith-threlkeld.png',
+    gender: 'Female',
+    height: '5\'11"',
+    weight: '180 lbs',
+    hairColor: 'Brown',
+    eyeColor: 'Blue',
+    identifyingFeatures: [
+      'Last seen wearing blue jeans, a khaki shirt, a blue sweater, and navy blue suede coat',
+      'Carrying a brown purse',
+      'Last seen by her brother while walking home on Central Avenue',
+    ],
+    summary: 'Judith Threlkeld was 22 when she disappeared from Silver Creek, New York, on March 8, 1976.',
+    fullNarrative: 'Judith Threlkeld was last seen by her brother walking home on Central Avenue from the Anderson-Lee Library in Silver Creek, New York. Investigators are seeking information about a person who may have been driving a dump truck on Howard Street in 1976. The person was described as a male in his mid-twenties with sandy blonde hair.',
+    investigatingAgency: 'Chautauqua County investigative lead - Detective Tarpley',
+    agencyPhone: '(716) 753-4578',
+    caseNumber: '1976-Missing-Person',
+    isUrgent: false,
+  },
+];
