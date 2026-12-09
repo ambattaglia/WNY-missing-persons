@@ -72,7 +72,9 @@ export const CaseCard: FC<CaseCardProps> = ({
           <div className="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
             <div>
               <span className="text-slate-400 block font-medium">Age at Incident</span>
-              <span className="font-semibold text-slate-800">{caseRecord.ageAtIncident} years old</span>
+              <span className="font-semibold text-slate-800">
+                {caseRecord.ageAtIncident} {caseRecord.ageUnit ?? 'years'} old
+              </span>
             </div>
             {caseRecord.currentAge && (
               <div>

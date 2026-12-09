@@ -109,7 +109,9 @@ export const CaseDetailModal: FC<CaseDetailModalProps> = ({
               </div>
               <div>
                 <span className="text-slate-400 block text-xs">Age at Incident</span>
-                <span className="font-semibold text-slate-800">{caseRecord.ageAtIncident} years</span>
+                <span className="font-semibold text-slate-800">
+                  {caseRecord.ageAtIncident} {caseRecord.ageUnit ?? 'years'}
+                </span>
               </div>
               {caseRecord.currentAge && (
                 <div>
@@ -176,6 +178,33 @@ export const CaseDetailModal: FC<CaseDetailModalProps> = ({
             </p>
           </div>
 
+          {(caseRecord.flyerUrl || caseRecord.additionalFlyerUrl) && (
+            <div className="flex flex-wrap gap-4">
+              {caseRecord.flyerUrl && (
+                <a
+                  href={caseRecord.flyerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:text-sky-900"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  View original flyer
+                </a>
+              )}
+              {caseRecord.additionalFlyerUrl && (
+                <a
+                  href={caseRecord.additionalFlyerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:text-sky-900"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  View additional flyer
+                </a>
+              )}
+            </div>
+          )}
+
           {/* Law Enforcement Agency Information */}
           <div className="bg-slate-900 text-white p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
@@ -191,13 +220,15 @@ export const CaseDetailModal: FC<CaseDetailModalProps> = ({
               </div>
             </div>
 
-            <a
-              href={`tel:${caseRecord.agencyPhone.replace(/[^0-9]/g, '')}`}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-alert-600 hover:bg-alert-700 text-white font-semibold text-xs sm:text-sm transition-all shrink-0"
-            >
-              <PhoneCall className="w-4 h-4" />
-              Call {caseRecord.agencyPhone}
-            </a>
+            {caseRecord.agencyPhone && (
+              <a
+                href={`tel:${caseRecord.agencyPhone.replace(/[^0-9]/g, '')}`}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-alert-600 hover:bg-alert-700 text-white font-semibold text-xs sm:text-sm transition-all shrink-0"
+              >
+                <PhoneCall className="w-4 h-4" />
+                Call {caseRecord.agencyPhone}
+              </a>
+            )}
           </div>
 
           {/* National Database Badges (NamUs / NCMEC) */}

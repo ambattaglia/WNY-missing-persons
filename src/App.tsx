@@ -26,7 +26,11 @@ export function App() {
     return casesData.filter((item) => {
       // Category filter
       if (selectedCategory === 'Missing Persons' && item.type !== 'Missing Person') return false;
-      if (selectedCategory === 'Unidentified Persons' && item.type !== 'Unidentified Person') return false;
+      if (
+        selectedCategory === 'Unidentified Persons' &&
+        (item.type !== 'Unidentified Person' || item.isUnsolvedMurder)
+      ) return false;
+      if (selectedCategory === 'Unsolved Murders' && !item.isUnsolvedMurder) return false;
 
       // County filter
       if (selectedCounty !== 'All Counties' && item.county !== selectedCounty) return false;
@@ -46,6 +50,9 @@ export function App() {
       );
     });
   }, [searchQuery, selectedCategory, selectedCounty]);
+
+  const unsolvedMurderCases = filteredCases.filter((item) => item.isUnsolvedMurder);
+  const otherFilteredCases = filteredCases.filter((item) => !item.isUnsolvedMurder);
 
   const handleOpenTip = (record: CaseRecord) => {
     setTipCaseRecord(record);
@@ -105,16 +112,36 @@ export function App() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredCases.map((caseRecord) => (
-              <CaseCard
-                key={caseRecord.id}
-                caseRecord={caseRecord}
-                onSelectCase={(record) => setSelectedCaseForModal(record)}
-                onOpenTip={handleOpenTip}
-              />
-            ))}
-          </div>
+          <>
+            {otherFilteredCases.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                {otherFilteredCases.map((caseRecord) => (
+                  <CaseCard
+                    key={caseRecord.id}
+                    caseRecord={caseRecord}
+                    onSelectCase={(record) => setSelectedCaseForModal(record)}
+                    onOpenTip={handleOpenTip}
+                  />
+                ))}
+              </div>
+            )}
+
+            {unsolvedMurderCases.length > 0 && (
+              <section className={otherFilteredCases.length > 0 ? 'mt-12' : ''}>
+                <h2 className="text-2xl font-bold text-slate-900 mb-6">Unsolved Murders</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                  {unsolvedMurderCases.map((caseRecord) => (
+                    <CaseCard
+                      key={caseRecord.id}
+                      caseRecord={caseRecord}
+                      onSelectCase={(record) => setSelectedCaseForModal(record)}
+                      onOpenTip={handleOpenTip}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
         )}
       </main>
 

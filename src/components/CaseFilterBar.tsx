@@ -21,7 +21,7 @@ export const CaseFilterBar: FC<CaseFilterBarProps> = ({
   onCountyChange,
   totalMatches,
 }) => {
-  const categories = ['All Cases', 'Missing Persons', 'Unidentified Persons'];
+  const categories = ['All Cases', 'Missing Persons', 'Unidentified Persons', 'Unsolved Murders'];
 
   const hasFilters = searchQuery !== '' || selectedCategory !== 'All Cases' || selectedCounty !== 'All Counties';
 
